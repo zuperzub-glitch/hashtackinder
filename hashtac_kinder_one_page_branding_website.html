@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hashtac Kinder — School, Reimagined | LKG, UKG & Grade 1–4</title>
+    <meta name="description" content="Hashtac Kinder: Nurturing Talents. A self-designed learning system in Manjeri for LKG, UKG, and Grades 1 to 4.">
+
+    <!-- Google Fonts: Inter for crisp legibility, Fredoka for joyful brand headings, Caveat for handwritten tagline -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration with Hashtac Kinder Brand Design Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0B4B75',
+                            navyDark: '#073454',
+                            navyLight: '#14669C',
+                            yellow: '#F8B612',
+                            yellowLight: '#FFD24D',
+                            yellowSoft: '#FFF6D6',
+                            cream: '#FDFBF4',
+                            paper: '#F7F1E1',
+                            ink: '#1A2B3C'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'Inter', 'sans-serif'],
+                        script: ['Caveat', 'cursive']
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(11, 75, 117, 0.12)',
+                        'card': '0 16px 40px -14px rgba(11, 75, 117, 0.16)',
+                        'sun': '0 12px 32px -8px rgba(248, 182, 18, 0.35)'
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        floatReverse: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(8px)' }
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.88', transform: 'scale(1.04)' }
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-brand-cream text-brand-ink font-sans antialiased overflow-x-hidden selection:bg-brand-yellow selection:text-brand-navyDark">
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION BANNER (Replaces alert() for copy & form feedback)
+         ===================================================================== -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm">
+        <div class="bg-brand-navyDark text-white px-5 py-3.5 rounded-2xl shadow-card flex items-center gap-3 border border-brand-yellow/30">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-brand-navyDark">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </span>
+            <p id="toastMessage" class="text-sm font-medium leading-snug">Notification message</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         STICKY NAVIGATION HEADER
+         ===================================================================== -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-brand-cream/90 backdrop-blur-md border-b border-brand-navy/10 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo (Authentic SVG Recreation of Hashtac Kinder Brochure Logo) -->
+                <a href="#top" class="flex items-center gap-2 group focus:outline-none rounded-xl p-1" aria-label="Hashtac Kinder Home">
+                    <svg class="h-14 w-auto" viewBox="0 0 220 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hashtac Kinder Nurturing Talents">
+                        <!-- Top Row: Hashtac -->
+                        <text x="10" y="38" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" letter-spacing="-1">
+                            <tspan fill="#0B4B75">Hash</tspan><tspan fill="#F8B612">tac</tspan>
+                        </text>
+                        <!-- Playful Double-Smile Arc across the 'H' -->
+                        <path d="M8 19C17 26 30 26 39 18" stroke="#F8B612" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M7 27C17 32 29 31 38 25" stroke="#0B4B75" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Bottom Row: kinder -->
+                        <text x="14" y="69" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" letter-spacing="-0.5">
+                            <tspan fill="#0B4B75">k</tspan><tspan fill="#F8B612">in</tspan><tspan fill="#0B4B75">der</tspan>
+                        </text>
+                        <!-- Tagline: Nurturing Talents -->
+                        <line x1="12" y1="84" x2="40" y2="84" stroke="#0B4B75" stroke-width="1.5" stroke-linecap="round"/>
+                        <text x="108" y="88" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="19" fill="#0B4B75">Nurturing Talents</text>
+                        <line x1="176" y1="84" x2="204" y2="84" stroke="#0B4B75" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="#journey" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Our Story</a>
+                    <a href="#philosophy" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Philosophy</a>
+                    <a href="#experience" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Life at Hashtac</a>
+                    <a href="#learners" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Our Learners</a>
+                    <a href="#spaces" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Our Spaces</a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy/80 hover:text-brand-navy hover:bg-brand-paper transition-colors">Contact</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openAdmissionModal()" class="hidden sm:inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navyDark text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-soft hover:shadow-card transition-all active:scale-95">
+                        <span>Admissions Open</span>
+                        <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-3 rounded-2xl bg-brand-paper text-brand-navy hover:bg-brand-yellowSoft transition-colors">
+                        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-brand-cream border-t border-brand-navy/10 px-4 pt-3 pb-6 shadow-card">
+            <nav class="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
+                <a href="#journey" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Our Story &amp; Vision</a>
+                <a href="#philosophy" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Philosophy &amp; Programme</a>
+                <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Life at Hashtac</a>
+                <a href="#learners" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Our Learners</a>
+                <a href="#spaces" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Our Spaces</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-brand-navy hover:bg-brand-paper">Visit &amp; Contact</a>
+                <div class="pt-3">
+                    <button type="button" onclick="openAdmissionModal(); closeMobileMenu();" class="w-full bg-brand-yellow hover:bg-brand-yellowLight text-brand-navyDark font-bold py-3.5 px-5 rounded-2xl shadow-sun transition-all">
+                        Enquire for LKG – Grade 4
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- =====================================================================
+             SECTION 1: HERO — SCHOOL, REIMAGINED.
+             ===================================================================== -->
+        <section class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+            <!-- Subtle Background Warm Organic Shapes -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-yellow/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-brand-navy/10 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                    <!-- Hero Left Column: Messaging & Calls to Action -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <!-- Grade Range Pill Badge -->
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white border border-brand-navy/15 px-4 py-2 rounded-full shadow-sm mb-6">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow animate-pulse"></span>
+                            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-brand-navy">LKG &bull; UKG &bull; Grade 1–4</span>
+                            <span class="hidden sm:inline text-brand-navy/30">|</span>
+                            <span class="hidden sm:inline text-xs font-semibold text-brand-navy/70">Manjeri, Kerala</span>
+                        </div>
+
+                        <!-- Main Brochure Display Title -->
+                        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-brand-navy leading-[1.06]">
+                            SCHOOL,<br>
+                            <span class="relative inline-block text-brand-navyDark mt-1">
+                                REIMAGINED.
+                                <!-- Hand-drawn Yellow Underline Accent -->
+                                <svg class="absolute -bottom-2 left-0 w-full h-4 text-brand-yellow" viewBox="0 0 320 18" fill="none" preserveAspectRatio="none">
+                                    <path d="M4 13C78 4 218 2 316 11" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </h1>
+
+                        <!-- Tagline & Value Proposition -->
+                        <p class="font-script text-3xl sm:text-4xl text-brand-navyLight mt-6">
+                            Nurturing Talents &mdash; A Launchpad for Life
+                        </p>
+
+                        <p class="mt-4 text-base sm:text-lg text-brand-ink/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            A vibrant learning community where curious minds, creative spirits, and confident young learners grow through a self-designed learning system that goes beyond textbooks.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <button type="button" onclick="openAdmissionModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-yellowLight text-brand-navyDark font-bold text-base px-8 py-4 rounded-2xl shadow-sun transition-all hover:-translate-y-0.5 active:scale-95">
+                                <span>Book a Campus Visit</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                            <a href="#philosophy" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-paper text-brand-navy font-semibold text-base px-7 py-4 rounded-2xl border-2 border-brand-navy/15 transition-all">
+                                <span>Explore Our Philosophy</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Quick Brochure Highlights Strip -->
+                        <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-brand-navy/10">
+                            <div>
+                                <p class="font-display text-2xl sm:text-3xl font-bold text-brand-navy">5+ Yrs</p>
+                                <p class="text-xs sm:text-sm text-brand-ink/70 font-medium">Growing Together</p>
+                            </div>
+                            <div>
+                                <p class="font-display text-2xl sm:text-3xl font-bold text-brand-navy">8 Pillars</p>
+                                <p class="text-xs sm:text-sm text-brand-ink/70 font-medium">Whole-Child System</p>
+                            </div>
+                            <div>
+                                <p class="font-display text-2xl sm:text-3xl font-bold text-brand-navy">9 Spaces</p>
+                                <p class="text-xs sm:text-sm text-brand-ink/70 font-medium">Future-Ready Labs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Column: Custom Illustrated Brand Card Composition -->
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Main Warm Sunlit Illustration Card -->
+                            <div class="relative bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-card border border-brand-navy/10 overflow-hidden">
+                                <!-- Decorative Yellow Sun Halo inspired by brochure pages 5 & 6 -->
+                                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-brand-yellow/25 animate-pulse-soft"></div>
+
+                                <!-- Custom Editorial Vector Artwork: Joyful Learning Emblem -->
+                                <div class="relative z-10 flex flex-col items-center text-center">
+                                    <svg class="w-56 h-56 sm:w-64 sm:h-64" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <!-- Dashed Sketch Orbit -->
+                                        <circle cx="130" cy="130" r="108" stroke="#0B4B75" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="8 8"/>
+                                        <!-- Warm Golden Sun Disc -->
+                                        <circle cx="130" cy="126" r="74" fill="#F8B612" fill-opacity="0.92"/>
+                                        <!-- Radiant Sun Rays -->
+                                        <path d="M130 24V38M130 214V228M28 126H42M218 126H232M58 54L68 64M192 188L202 198M202 54L192 64M68 188L58 198" stroke="#F8B612" stroke-width="4.5" stroke-linecap="round"/>
+                                        <!-- Stylized Open Book & Lightbulb of Curiosity -->
+                                        <path d="M72 172C94 162 114 164 130 176C146 164 166 162 188 172V206C166 196 146 198 130 210C114 198 94 196 72 206V172Z" fill="#0B4B75"/>
+                                        <path d="M130 176V210" stroke="#FDFBF4" stroke-width="3" stroke-linecap="round"/>
+                                        <!-- Glowing Idea Lightbulb rising from the Book -->
+                                        <path d="M130 76C109 76 93 92 93 113C93 127 101 139 112 145V155C112 159 115 162 119 162H141C145 162 148 159 148 155V145C159 139 167 127 167 113C167 92 151 76 130 76Z" fill="#FDFBF4" stroke="#0B4B75" stroke-width="5" stroke-linejoin="round"/>
+                                        <!-- Bulb Filament Smile -->
+                                        <path d="M118 118C121 126 139 126 142 118" stroke="#F8B612" stroke-width="4.5" stroke-linecap="round"/>
+                                        <circle cx="119" cy="105" r="3.5" fill="#0B4B75"/>
+                                        <circle cx="141" cy="105" r="3.5" fill="#0B4B75"/>
+                                        <!-- Sparkles -->
+                                        <path d="M188 86L191 93L198 96L191 99L188 106L185 99L178 96L185 93L188 86Z" fill="#0B4B75"/>
+                                        <path d="M68 82L70 87L75 89L70 91L68 96L66 91L61 89L66 87L68 82Z" fill="#0B4B75"/>
+                                    </svg>
+
+                                    <div class="mt-2 bg-brand-cream rounded-2xl p-4 w-full border border-brand-navy/10">
+                                        <p class="text-xs font-bold uppercase tracking-widest text-brand-navy/60">Our Learning Stages</p>
+                                        <div class="mt-2.5 flex items-center justify-center gap-2 flex-wrap">
+                                            <span class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold">LKG</span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold">UKG</span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-brand-yellow text-brand-navyDark text-xs font-bold">Grades 1 – 4</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Accent Pill: Top Left -->
+                            <div class="hidden sm:flex items-center gap-2.5 absolute -top-5 -left-6 bg-white px-4 py-3 rounded-2xl shadow-card border border-brand-navy/10 animate-float-slow">
+                                <span class="w-9 h-9 rounded-xl bg-brand-yellowSoft text-brand-navy flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs font-bold text-brand-navy">Beyond Textbooks</p>
+                                    <p class="text-[11px] text-brand-ink/70">Self-Designed System</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Accent Pill: Bottom Right -->
+                            <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-5 -right-4 bg-brand-navy text-white px-4 py-3 rounded-2xl shadow-card animate-float-reverse">
+                                <span class="w-9 h-9 rounded-xl bg-brand-yellow text-brand-navyDark flex items-center justify-center font-display font-bold text-lg">★</span>
+                                <div>
+                                    <p class="text-xs font-bold">Values &amp; Citizenship</p>
+                                    <p class="text-[11px] text-white/75">Safe &amp; Stimulating</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2: OUR JOURNEY — FIVE YEARS OF GROWING TOGETHER
+             ===================================================================== -->
+        <section id="journey" class="py-20 sm:py-24 bg-brand-paper/70 border-y border-brand-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Story Narrative -->
+                    <div class="lg:col-span-5">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellowSoft text-brand-navy font-bold text-xs uppercase tracking-widest mb-4">Our Journey &bull; Our Story</span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy leading-tight">
+                            Five Years of Growing Together
+                        </h2>
+                        <p class="mt-5 text-base sm:text-lg text-brand-ink/80 leading-relaxed">
+                            What began as a small dream has today grown into a vibrant learning community. For five years, <strong class="text-brand-navy font-semibold">Hashtac Kinder</strong> has been a home for curious minds, creative spirits and confident young learners.
+                        </p>
+
+                        <!-- Visual Milestone Ribbon -->
+                        <div class="mt-8 p-5 rounded-3xl bg-white border border-brand-navy/10 shadow-soft flex items-center gap-4">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-brand-yellow text-brand-navyDark font-display font-bold text-2xl flex items-center justify-center shadow-sun">
+                                5+
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-brand-navy text-lg">Years of Nurturing Talents</p>
+                                <p class="text-sm text-brand-ink/70">Building joyful foundations for early years through Grade 4 in Manjeri.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vision & Promise Cards -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Our Vision Card -->
+                        <article class="bg-brand-navy text-white rounded-[2rem] p-7 sm:p-8 shadow-card relative overflow-hidden flex flex-col justify-between">
+                            <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-brand-yellow/15"></div>
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navyDark flex items-center justify-center mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-brand-yellow mb-3">Our Vision</h3>
+                                <p class="text-white/90 leading-relaxed text-base">
+                                    To nurture independent, compassionate and capable learners who can think, create, lead and make a positive difference in the world.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/15 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-yellowLight">
+                                <span>Think &bull; Create &bull; Lead</span>
+                            </div>
+                        </article>
+
+                        <!-- Our Promise Card -->
+                        <article class="bg-white text-brand-ink rounded-[2rem] p-7 sm:p-8 shadow-card border border-brand-navy/10 relative overflow-hidden flex flex-col justify-between">
+                            <div class="pointer-events-none absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-brand-navy/5"></div>
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-yellow flex items-center justify-center mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">Our Promise</h3>
+                                <p class="text-brand-ink/80 leading-relaxed text-base">
+                                    A safe, stimulating and values-driven learning environment where every child is seen, supported and encouraged to grow in their own unique way.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-brand-navy/10 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-navyLight">
+                                <span>Seen &bull; Supported &bull; Encouraged</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: THE HASHTAC PHILOSOPHY & OUR OFFERING (WHOLE CHILD)
+             ===================================================================== -->
+        <section id="philosophy" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Section Header -->
+                <div class="max-w-3xl mx-auto text-center">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs uppercase tracking-widest mb-4">The Hashtac Philosophy &amp; Offering</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+                        Nurturing the Whole Child.
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-brand-ink/80 leading-relaxed">
+                        A self-designed learning system that goes beyond textbooks, helping children from <strong>LKG to Grade 4</strong> build strong values, real-world skills, and a lifelong love for learning.
+                    </p>
+
+                    <!-- Interactive View Toggle: Philosophy Pillars vs. Whole-Child Programme -->
+                    <div class="mt-8 inline-flex p-1.5 rounded-2xl bg-brand-paper border border-brand-navy/10 shadow-sm" role="tablist" aria-label="Curriculum Lens">
+                        <button type="button" role="tab" aria-selected="true" id="tabPhilosophy" onclick="switchOfferingTab('philosophy')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-navy text-white shadow-sm">
+                            8 Core Philosophy Pillars
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" id="tabOffering" onclick="switchOfferingTab('offering')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-brand-navy hover:bg-white/60">
+                            LKG – Grade 4 Offering
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic 8-Pillar Grid (Populated & toggled cleanly via JS) -->
+                <div id="pillarsGrid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Rendered dynamically by JavaScript for crisp interactivity -->
+                </div>
+
+                <!-- Stage Pathway Strip (LKG / UKG / Grades 1-4) -->
+                <div class="mt-12 bg-brand-navyDark rounded-[2rem] p-6 sm:p-8 lg:p-10 text-white shadow-card">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4">
+                            <p class="font-script text-2xl text-brand-yellow">Balanced &amp; Enriching</p>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">Early Years to Grade 4</h3>
+                            <p class="text-sm text-white/80 mt-2 leading-relaxed">
+                                Seamless developmental progression tailored to each child's curiosity, pace, and emerging talents.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-yellow text-brand-navyDark font-bold text-xs mb-2">LKG</span>
+                                <h4 class="font-display font-bold text-lg">Wonder &amp; Play</h4>
+                                <p class="text-xs text-white/80 mt-1.5 leading-relaxed">Sensory discovery, joyful communication, and warm social belonging.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-yellow text-brand-navyDark font-bold text-xs mb-2">UKG</span>
+                                <h4 class="font-display font-bold text-lg">Readiness &amp; Expression</h4>
+                                <p class="text-xs text-white/80 mt-1.5 leading-relaxed">Foundational literacy, numeracy, creative storytelling, and independence.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-yellow text-brand-navyDark font-bold text-xs mb-2">GRADES 1–4</span>
+                                <h4 class="font-display font-bold text-lg">Inquiry &amp; Leadership</h4>
+                                <p class="text-xs text-white/80 mt-1.5 leading-relaxed">Academic depth, hands-on projects, global awareness, and confident leadership.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4: SCHOOL EXPERIENCE — LIFE AT HASHTAC.
+             ===================================================================== -->
+        <section id="experience" class="py-20 sm:py-24 bg-brand-paper/70 border-y border-brand-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellowSoft text-brand-navy font-bold text-xs uppercase tracking-widest mb-4">School Experience</span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+                            Life at Hashtac.
+                        </h2>
+                        <p class="mt-3 text-base sm:text-lg text-brand-ink/80">
+                            A vibrant school life filled with exploration, celebration, collaboration and real-world experiences.
+                        </p>
+                    </div>
+                    <p class="font-script text-2xl sm:text-3xl text-brand-navyLight shrink-0">
+                        Learning connected to life!
+                    </p>
+                </div>
+
+                <!-- Bento Grid for the 5 Core School Experiences -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- 1. Camp & Outdoors -->
+                    <article class="bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellowSoft text-brand-navy flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L12 4 3 20zm9-16v16m-4-4l4-5 4 5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-brand-navy">Camp &amp; Outdoors</h3>
+                        <p class="mt-2.5 text-sm text-brand-ink/75 leading-relaxed">
+                            Nature walks, outdoor camps, and team adventures that spark resilience, wonder, and environmental stewardship.
+                        </p>
+                    </article>
+
+                    <!-- 2. Annual Celebrations -->
+                    <article class="bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellowSoft text-brand-navy flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.1l2-.3L12 12z" fill="#F8B612"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-brand-navy">Annual Celebrations</h3>
+                        <p class="mt-2.5 text-sm text-brand-ink/75 leading-relaxed">
+                            Joyful cultural showcases, festivals, and stage performances where every child shines in front of family and peers.
+                        </p>
+                    </article>
+
+                    <!-- 3. Projects & Expos -->
+                    <article class="bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellowSoft text-brand-navy flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-brand-navy">Projects &amp; Expos</h3>
+                        <p class="mt-2.5 text-sm text-brand-ink/75 leading-relaxed">
+                            Hands-on inquiry exhibitions where learners design, build, test, and proudly present their ideas to the community.
+                        </p>
+                    </article>
+
+                    <!-- 4. Student Leadership -->
+                    <article class="bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellowSoft text-brand-navy flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-brand-navy">Student Leadership</h3>
+                        <p class="mt-2.5 text-sm text-brand-ink/75 leading-relaxed">
+                            Meaningful roles in classrooms, assemblies, and peer initiatives that nurture responsibility, voice, and self-belief.
+                        </p>
+                    </article>
+
+                    <!-- 5. Featured Wide Card: Real-World Experiences -->
+                    <article class="md:col-span-2 bg-brand-navy text-white rounded-3xl p-7 sm:p-9 shadow-card relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div class="pointer-events-none absolute -right-12 -bottom-12 w-52 h-52 rounded-full bg-brand-yellow/20"></div>
+                        <div class="relative z-10 max-w-xl">
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow text-brand-navyDark font-bold text-xs uppercase tracking-wider mb-3">Beyond the Classroom</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold">Real-World Experiences</h3>
+                            <p class="mt-2.5 text-white/90 text-base leading-relaxed">
+                                From field visits to community projects, we connect learning to life beyond the classroom.
+                            </p>
+                        </div>
+                        <div class="relative z-10 shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center text-brand-yellow">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5: OUR LEARNERS — GROWING BEYOND ACADEMICS.
+             ===================================================================== -->
+        <section id="learners" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs uppercase tracking-widest mb-4">Our Learners</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+                        Growing Beyond Academics.
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-brand-ink/80">
+                        We nurture essential life skills and mindsets for a changing world.
+                    </p>
+                </div>
+
+                <!-- 6 Learner Mindsets Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Learner Trait 1 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-yellow font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">01</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Curious Thinkers</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Children who ask bold questions, investigate how things work, and approach challenges with analytical wonder.
+                        </p>
+                    </div>
+
+                    <!-- Learner Trait 2 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navyDark font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">02</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Creative Explorers</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Imaginative makers who experiment freely across art, storytelling, science, and design without fear of mistakes.
+                        </p>
+                    </div>
+
+                    <!-- Learner Trait 3 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-yellow font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">03</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Confident Communicators</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Articulate speakers and attentive listeners who share ideas clearly in discussions, podcasts, and presentations.
+                        </p>
+                    </div>
+
+                    <!-- Learner Trait 4 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navyDark font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">04</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Independent Learners</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Self-motivated young minds who take ownership of daily habits, problem-solving, and personal growth.
+                        </p>
+                    </div>
+
+                    <!-- Learner Trait 5 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-yellow font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">05</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Empathetic Individuals</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Kind, emotionally aware peers who value collaboration, respect differences, and uplift everyone around them.
+                        </p>
+                    </div>
+
+                    <!-- Learner Trait 6 -->
+                    <div class="group bg-white rounded-3xl p-7 border border-brand-navy/10 shadow-soft hover:border-brand-yellow hover:shadow-card transition-all">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navyDark font-display font-bold text-xl flex items-center justify-center group-hover:scale-110 transition-transform">06</span>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">Responsible Global Citizens</h3>
+                        </div>
+                        <p class="text-sm text-brand-ink/75 leading-relaxed">
+                            Grounded in strong values yet open to the wider world, ready to care for their communities and our planet.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 6: OUR SPACES — INTERACTIVE CAMPUS ENVIRONMENT EXPLORER
+             ===================================================================== -->
+        <section id="spaces" class="py-20 sm:py-24 bg-brand-paper/70 border-y border-brand-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-3xl mx-auto text-center">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellowSoft text-brand-navy font-bold text-xs uppercase tracking-widest mb-4">Our Spaces</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+                        Purposeful, Inspiring &amp; Future-Ready Environments
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-brand-ink/80">
+                        Every corner of Hashtac Kinder is thoughtfully crafted for curious minds to create, build, imagine, collaborate, and discover.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills matching brochure action themes -->
+                <div id="spaceFilters" class="mt-9 flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Filter learning spaces">
+                    <button type="button" data-filter="all" class="space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-sm transition-all">
+                        All 9 Spaces
+                    </button>
+                    <button type="button" data-filter="create" class="space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-brand-navy border border-brand-navy/15 hover:bg-brand-yellowSoft transition-all">
+                        Create &amp; Communicate
+                    </button>
+                    <button type="button" data-filter="explore" class="space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-brand-navy border border-brand-navy/15 hover:bg-brand-yellowSoft transition-all">
+                        Explore &amp; Build
+                    </button>
+                    <button type="button" data-filter="imagine" class="space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-brand-navy border border-brand-navy/15 hover:bg-brand-yellowSoft transition-all">
+                        Read &amp; Imagine
+                    </button>
+                    <button type="button" data-filter="collaborate" class="space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-brand-navy border border-brand-navy/15 hover:bg-brand-yellowSoft transition-all">
+                        Collaborate &amp; Lead
+                    </button>
+                </div>
+
+                <!-- 9 Campus Spaces Grid (Rendered cleanly via JS for instant filtering) -->
+                <div id="spacesGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 7: LAUNCHPAD FOR LIFE — CONTACT & ADMISSIONS ENQUIRY
+             ===================================================================== -->
+        <section id="contact" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="bg-brand-navy rounded-[2.5rem] overflow-hidden shadow-card border border-brand-navy/10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                        <!-- Left Column: Brochure Contact Info & Brand Statement -->
+                        <div class="lg:col-span-6 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                            <div class="pointer-events-none absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-brand-yellow/15"></div>
+
+                            <div class="relative z-10">
+                                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellow text-brand-navyDark font-bold text-xs uppercase tracking-widest mb-4">
+                                    LKG | UKG | Grade 1–4
+                                </span>
+                                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                                    A LAUNCHPAD FOR LIFE
+                                </h2>
+                                <p class="font-script text-3xl text-brand-yellowLight mt-2">
+                                    Come experience Hashtac Kinder in person.
+                                </p>
+
+                                <!-- Contact Details Stack -->
+                                <div class="mt-8 space-y-5">
+                                    <!-- Address -->
+                                    <div class="flex items-start gap-4">
+                                        <span class="w-11 h-11 shrink-0 rounded-2xl bg-white/10 text-brand-yellow flex items-center justify-center">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <p class="text-xs font-bold uppercase tracking-wider text-brand-yellowLight">Campus Address</p>
+                                            <p class="text-base text-white/95 mt-0.5 leading-relaxed">
+                                                Cherakkara Road, near CH Center,<br>
+                                                Medical College Road, Manjeri, 676121
+                                            </p>
+                                            <button type="button" onclick="copyText('Cherakkara Road, near CH Center, Medical College Road, Manjeri, 676121', 'Campus address copied!')" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-yellow hover:underline">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                                </svg>
+                                                Copy Address
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Numbers -->
+                                    <div class="flex items-start gap-4">
+                                        <span class="w-11 h-11 shrink-0 rounded-2xl bg-white/10 text-brand-yellow flex items-center justify-center">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                            </svg>
+                                        </span>
+                                        <div class="w-full">
+                                            <p class="text-xs font-bold uppercase tracking-wider text-brand-yellowLight">Admissions Desk</p>
+                                            <div class="mt-2 flex flex-wrap gap-2.5">
+                                                <a href="tel:+919946271814" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                                                    +91 9946271814
+                                                </a>
+                                                <a href="tel:+917043274822" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                                                    +91 7043274822
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Social Handle -->
+                                    <div class="flex items-start gap-4">
+                                        <span class="w-11 h-11 shrink-0 rounded-2xl bg-white/10 text-brand-yellow flex items-center justify-center">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <p class="text-xs font-bold uppercase tracking-wider text-brand-yellowLight">Follow Life at Hashtac</p>
+                                            <a href="https://instagram.com/hashtac_kinder" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-base font-bold text-white hover:text-brand-yellow transition-colors mt-0.5">
+                                                @hashtac_kinder
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Inline Interactive Campus Visit / Admissions Form -->
+                        <div class="lg:col-span-6 bg-white p-8 sm:p-12">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy">Schedule a Campus Tour</h3>
+                            <p class="mt-2 text-sm text-brand-ink/75">
+                                Share your details below and our admissions team will reach out to arrange a personalized visit for your child.
+                            </p>
+
+                            <form id="contactForm" class="mt-6 space-y-4" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="parentName" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Parent / Guardian Name *</label>
+                                        <input id="parentName" name="parentName" type="text" required placeholder="e.g., Amina Rahman" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-brand-ink placeholder:text-brand-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-navy">
+                                    </div>
+                                    <div>
+                                        <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Phone Number *</label>
+                                        <input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-brand-ink placeholder:text-brand-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-navy">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="childName" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Child's Name *</label>
+                                        <input id="childName" name="childName" type="text" required placeholder="e.g., Rayan" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-brand-ink placeholder:text-brand-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-navy">
+                                    </div>
+                                    <div>
+                                        <label for="gradeSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Seeking Admission For *</label>
+                                        <select id="gradeSelect" name="grade" required class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-navy">
+                                            <option value="">Select Grade</option>
+                                            <option value="LKG">LKG (Lower Kindergarten)</option>
+                                            <option value="UKG">UKG (Upper Kindergarten)</option>
+                                            <option value="Grade 1">Grade 1</option>
+                                            <option value="Grade 2">Grade 2</option>
+                                            <option value="Grade 3">Grade 3</option>
+                                            <option value="Grade 4">Grade 4</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Questions or Preferred Visit Day (Optional)</label>
+                                    <textarea id="notes" name="notes" rows="3" placeholder="Tell us what excites your child most, or let us know a good time to call..." class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-brand-ink placeholder:text-brand-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-brand-navy"></textarea>
+                                </div>
+
+                                <p id="contactError" class="hidden text-xs font-semibold text-red-600 bg-red-50 px-3.5 py-2.5 rounded-xl border border-red-200"></p>
+
+                                <button type="submit" class="w-full bg-brand-yellow hover:bg-brand-yellowLight text-brand-navyDark font-bold text-base py-4 px-6 rounded-2xl shadow-sun transition-all active:scale-95">
+                                    Request Campus Visit &amp; Brochure Call
+                                </button>
+                            </form>
+
+                            <!-- Inline Confirmation Box (shown after valid submit) -->
+                            <div id="contactSuccess" class="hidden mt-6 p-6 rounded-2xl bg-brand-yellowSoft border border-brand-yellow text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-brand-navy text-brand-yellow flex items-center justify-center mb-3">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-display text-xl font-bold text-brand-navy">Thank You for Reaching Out!</h4>
+                                <p id="contactSuccessText" class="text-sm text-brand-ink/80 mt-1.5"></p>
+                                <button type="button" onclick="resetContactForm()" class="mt-4 text-xs font-bold uppercase tracking-wider text-brand-navy underline">
+                                    Submit Another Enquiry
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-brand-cream border-t border-brand-navy/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <span class="font-display font-bold text-2xl">
+                    <span class="text-brand-navy">Hash</span><span class="text-brand-yellow">tac</span>
+                    <span class="text-brand-navy">k</span><span class="text-brand-yellow">in</span><span class="text-brand-navy">der</span>
+                </span>
+                <span class="hidden sm:inline text-brand-navy/25">|</span>
+                <span class="font-script text-2xl text-brand-navyLight">Nurturing Talents</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-brand-ink/65">
+                Cherakkara Road, near CH Center, Medical College Road, Manjeri, 676121 &bull; <span class="font-semibold text-brand-navy">@hashtac_kinder</span>
+            </p>
+
+            <a href="#top" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-paper text-brand-navy font-semibold text-xs hover:bg-brand-yellowSoft transition-colors">
+                <span>Back to top</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         QUICK ADMISSIONS MODAL (Triggered by Header & Hero Buttons)
+         ===================================================================== -->
+    <div id="admissionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-navyDark/60 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-brand-navy/10 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeAdmissionModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2.5 rounded-xl bg-brand-paper text-brand-navy hover:bg-brand-yellowSoft transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-yellowSoft text-brand-navy font-bold text-xs uppercase tracking-wider mb-3">Admissions Open</span>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-brand-navy pr-8">
+                Begin Your Child's Hashtac Journey
+            </h3>
+            <p class="text-sm text-brand-ink/75 mt-2">
+                LKG, UKG &amp; Grades 1–4 &bull; Cherakkara Road, Manjeri. Call us directly or send a quick callback request.
+            </p>
+
+            <!-- Direct Call Quick Actions -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:+919946271814" class="flex items-center justify-center gap-2 bg-brand-navy text-white font-semibold text-sm py-3 px-4 rounded-xl hover:bg-brand-navyDark transition-colors">
+                    <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    +91 9946271814
+                </a>
+                <a href="tel:+917043274822" class="flex items-center justify-center gap-2 bg-brand-paper text-brand-navy font-semibold text-sm py-3 px-4 rounded-xl hover:bg-brand-yellowSoft transition-colors">
+                    <svg class="w-4 h-4 text-brand-navy" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    +91 7043274822
+                </a>
+            </div>
+
+            <div class="my-5 flex items-center gap-3">
+                <div class="h-px flex-1 bg-brand-navy/10"></div>
+                <span class="text-xs font-semibold uppercase text-brand-ink/45">or request a callback</span>
+                <div class="h-px flex-1 bg-brand-navy/10"></div>
+            </div>
+
+            <form id="modalForm" class="space-y-3.5" novalidate>
+                <div>
+                    <label for="modalParent" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1">Your Name *</label>
+                    <input id="modalParent" type="text" required placeholder="Parent / Guardian Name" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1">Phone *</label>
+                        <input id="modalPhone" type="tel" required placeholder="+91 ..." class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+                    </div>
+                    <div>
+                        <label for="modalGrade" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1">Grade *</label>
+                        <select id="modalGrade" required class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-navy/20 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow">
+                            <option value="">Choose Grade</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="Grade 1">Grade 1</option>
+                            <option value="Grade 2">Grade 2</option>
+                            <option value="Grade 3">Grade 3</option>
+                            <option value="Grade 4">Grade 4</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="modalError" class="hidden text-xs font-semibold text-red-600 bg-red-50 px-3 py-2 rounded-xl"></p>
+                <button type="submit" class="w-full bg-brand-yellow hover:bg-brand-yellowLight text-brand-navyDark font-bold py-3.5 rounded-xl shadow-sun transition-all">
+                    Request Callback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         APPLICATION LOGIC (Interactive Tabs, Space Filtering, Forms & Clipboard)
+         ===================================================================== -->
+    <script>
+        /**
+         * Brochure Data Model: Philosophy Pillars (Page 3) & Whole-Child Offering (Page 5)
+         */
+        const PILLARS_DATA = {
+            philosophy: [
+                {
+                    title: 'Critical Thinking',
+                    desc: 'Encouraging curiosity, inquiry, and independent problem-solving beyond rote memorization.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>'
+                },
+                {
+                    title: 'Creativity & Expression',
+                    desc: 'Unlocking imagination through visual arts, music, storytelling, drama, and maker projects.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
+                },
+                {
+                    title: 'Social & Emotional Growth',
+                    desc: 'Nurturing emotional intelligence, empathy, kindness, and healthy friendships every day.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>'
+                },
+                {
+                    title: 'Physical Wellbeing',
+                    desc: 'Active movement, joyful outdoor play, healthy habits, and strong mind-body balance.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>'
+                },
+                {
+                    title: 'Life Skills & Independence',
+                    desc: 'Empowering children with practical everyday skills, self-reliance, and responsible decision-making.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                },
+                {
+                    title: 'Global Awareness',
+                    desc: 'Broadening young horizons to appreciate diverse cultures, nature, and our connected world.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                },
+                {
+                    title: 'Leadership & Confidence',
+                    desc: 'Giving every learner a voice, stage presence, and the courage to take positive initiative.',
+                    icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#F8B612"/>'
+                },
+                {
+                    title: 'Values & Citizenship',
+                    desc: 'Rooting education in integrity, respect, compassion, and active care for the community.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>'
+                }
+            ],
+            offering: [
+                {
+                    title: 'Academic Foundations',
+                    desc: 'Deep conceptual clarity in language, numeracy, and scientific inquiry from LKG through Grade 4.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>'
+                },
+                {
+                    title: 'Social & Emotional Growth',
+                    desc: 'Warm mentorship that builds self-awareness, emotional resilience, and joyful peer teamwork.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>'
+                },
+                {
+                    title: 'Health & Wellbeing',
+                    desc: 'Structured outdoor recreation, mindfulness, motor development, and healthy daily routines.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                },
+                {
+                    title: 'Life Skills & Independence',
+                    desc: 'Real-life responsibility embedded in daily routines so children grow capable and self-assured.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                },
+                {
+                    title: 'Leadership & Confidence',
+                    desc: 'Guided opportunities to speak, lead group projects, and organize student-driven activities.',
+                    icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#F8B612"/>'
+                },
+                {
+                    title: 'Global Awareness',
+                    desc: 'Connecting classroom themes to world cultures, sustainability, and real-world community topics.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                },
+                {
+                    title: 'Creativity & Innovation',
+                    desc: 'Blending design thinking, art corners, digital tools, and open-ended discovery labs.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>'
+                },
+                {
+                    title: 'Values & Citizenship',
+                    desc: 'Character-first education cultivating honesty, gratitude, empathy, and social responsibility.',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>'
+                }
+            ]
+        };
+
+        /**
+         * Brochure Data Model: Our 9 Purposeful Learning Spaces (Page 7)
+         */
+        const SPACES_DATA = [
+            {
+                name: 'Podcast Space',
+                tag: 'Create & Communicate',
+                category: 'create',
+                desc: 'A child-friendly recording corner where learners script stories, interview peers, and build confident speaking voices.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>'
+            },
+            {
+                name: 'Creative Space',
+                tag: 'Express & Create',
+                category: 'create',
+                desc: 'Open-ended studios designed for hands-on making, tactile exploration, and imaginative prototyping.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>'
+            },
+            {
+                name: 'Art Corners',
+                tag: 'Express & Create',
+                category: 'create',
+                desc: 'Vibrant visual arts nooks stocked with colors, clay, and natural craft materials for joyful self-expression.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485"/>'
+            },
+            {
+                name: 'Computer Labs',
+                tag: 'Explore & Build',
+                category: 'explore',
+                desc: 'Age-appropriate digital literacy stations introducing logical thinking, creative technology, and safe exploration.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>'
+            },
+            {
+                name: 'Discovery Lab',
+                tag: 'Explore & Discover',
+                category: 'explore',
+                desc: 'An inquiry-driven science and experimentation space where curious minds observe, test hypotheses, and wonder.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>'
+            },
+            {
+                name: 'Outdoor Learning',
+                tag: 'Explore & Discover',
+                category: 'explore',
+                desc: 'Sunlit open-air spaces for movement, nature discovery, gardening, and active real-world play.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>'
+            },
+            {
+                name: 'Reading Areas',
+                tag: 'Read & Imagine',
+                category: 'imagine',
+                desc: 'Cozy, inviting book nooks curated to spark a lifelong love for reading, storytelling, and quiet reflection.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>'
+            },
+            {
+                name: 'Preschool & Early Learning',
+                tag: 'Read & Imagine',
+                category: 'imagine',
+                desc: 'Warm, safe, child-scaled early years zones crafted specifically for LKG and UKG play-based foundations.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+            },
+            {
+                name: 'Collaborative Learning Zones',
+                tag: 'Collaborate & Lead',
+                category: 'collaborate',
+                desc: 'Flexible group seating and circle-time hubs that encourage dialogue, teamwork, and student leadership.',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>'
+            }
+        ];
+
+        /**
+         * Renders the 8 pillars grid for either 'philosophy' or 'offering' mode.
+         */
+        function renderPillars(mode) {
+            try {
+                const grid = document.getElementById('pillarsGrid');
+                if (!grid) return;
+
+                const items = PILLARS_DATA[mode] || PILLARS_DATA.philosophy;
+                grid.innerHTML = items.map((item, idx) => `
+                    <article class="bg-white rounded-3xl p-6 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-12 h-12 rounded-2xl ${idx % 2 === 0 ? 'bg-brand-yellowSoft text-brand-navy' : 'bg-brand-navy/10 text-brand-navy'} flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        ${item.icon}
+                                    </svg>
+                                </span>
+                                <span class="text-xs font-bold text-brand-navy/35 font-display">0${idx + 1}</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">${item.title}</h3>
+                            <p class="mt-2 text-sm text-brand-ink/75 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </article>
+                `).join('');
+            } catch (err) {
+                console.error('Failed to render pillars:', err);
+            }
+        }
+
+        /**
+         * Switches between the Philosophy and Offering tabs.
+         */
+        function switchOfferingTab(mode) {
+            const tabPhilosophy = document.getElementById('tabPhilosophy');
+            const tabOffering = document.getElementById('tabOffering');
+
+            if (mode === 'philosophy') {
+                tabPhilosophy.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-navy text-white shadow-sm';
+                tabPhilosophy.setAttribute('aria-selected', 'true');
+                tabOffering.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-brand-navy hover:bg-white/60';
+                tabOffering.setAttribute('aria-selected', 'false');
+            } else {
+                tabOffering.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-navy text-white shadow-sm';
+                tabOffering.setAttribute('aria-selected', 'true');
+                tabPhilosophy.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-brand-navy hover:bg-white/60';
+                tabPhilosophy.setAttribute('aria-selected', 'false');
+            }
+
+            renderPillars(mode);
+        }
+
+        /**
+         * Renders the Campus Spaces grid filtered by category.
+         */
+        function renderSpaces(filterCategory = 'all') {
+            try {
+                const grid = document.getElementById('spacesGrid');
+                if (!grid) return;
+
+                const filtered = filterCategory === 'all'
+                    ? SPACES_DATA
+                    : SPACES_DATA.filter(space => space.category === filterCategory);
+
+                grid.innerHTML = filtered.map(space => `
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-navy/10 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <span class="w-12 h-12 shrink-0 rounded-2xl bg-brand-navy text-brand-yellow flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        ${space.icon}
+                                    </svg>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-brand-yellowSoft text-brand-navyDark text-[11px] font-bold uppercase tracking-wide">
+                                    ${space.tag}
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-brand-navy">${space.name}</h3>
+                            <p class="mt-2 text-sm text-brand-ink/75 leading-relaxed">${space.desc}</p>
+                        </div>
+                    </article>
+                `).join('');
+            } catch (err) {
+                console.error('Failed to render spaces:', err);
+            }
+        }
+
+        /**
+         * Toast notification helper (non-blocking alternative to alert()).
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3400);
+        }
+
+        /**
+         * Clipboard copy helper using document.execCommand('copy') for iFrame compatibility.
+         */
+        function copyText(text, successMsg) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select and copy manually.');
+            }
+        }
+
+        /**
+         * Mobile Menu Controls
+         */
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+
+            if (menu) menu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+        }
+
+        /**
+         * Admissions Modal Controls
+         */
+        function openAdmissionModal() {
+            const modal = document.getElementById('admissionModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeAdmissionModal() {
+            const modal = document.getElementById('admissionModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        /**
+         * Reset Inline Contact Form
+         */
+        function resetContactForm() {
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('contactSuccess');
+            if (form) {
+                form.reset();
+                form.classList.remove('hidden');
+            }
+            if (success) success.classList.add('hidden');
+        }
+
+        /**
+         * Initialize Event Listeners on DOM Load
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initial renders for dynamic sections
+            renderPillars('philosophy');
+            renderSpaces('all');
+
+            // 2. Space Filter Buttons
+            const filterButtons = document.querySelectorAll('.space-filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedFilter = btn.getAttribute('data-filter');
+                    filterButtons.forEach(b => {
+                        b.className = 'space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-brand-navy border border-brand-navy/15 hover:bg-brand-yellowSoft transition-all';
+                    });
+                    btn.className = 'space-filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-sm transition-all';
+                    renderSpaces(selectedFilter);
+                });
+            });
+
+            // 3. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    openIcon.classList.toggle('hidden', !isHidden);
+                    closeIcon.classList.toggle('hidden', isHidden);
+                });
+            }
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // 4. Close modal on backdrop click or Escape key
+            const modal = document.getElementById('admissionModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeAdmissionModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAdmissionModal();
+            });
+
+            // 5. Inline Contact Form Submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const parentName = document.getElementById('parentName').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const childName = document.getElementById('childName').value.trim();
+                    const grade = document.getElementById('gradeSelect').value;
+                    const errBox = document.getElementById('contactError');
+
+                    if (!parentName || !phone || !childName || !grade) {
+                        errBox.textContent = 'Please fill in your name, phone number, child\'s name, and preferred grade.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    errBox.classList.add('hidden');
+                    contactForm.classList.add('hidden');
+
+                    const successBox = document.getElementById('contactSuccess');
+                    const successText = document.getElementById('contactSuccessText');
+                    successText.textContent = `We've noted your visit request for ${childName} (${grade}). Our Manjeri admissions desk will call ${parentName} at ${phone} shortly.`;
+                    successBox.classList.remove('hidden');
+
+                    showToast('Campus visit request received!');
+                });
+            }
+
+            // 6. Quick Modal Form Submission
+            const modalForm = document.getElementById('modalForm');
+            if (modalForm) {
+                modalForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const parent = document.getElementById('modalParent').value.trim();
+                    const phone = document.getElementById('modalPhone').value.trim();
+                    const grade = document.getElementById('modalGrade').value;
+                    const errBox = document.getElementById('modalError');
+
+                    if (!parent || !phone || !grade) {
+                        errBox.textContent = 'Please complete your name, phone number, and grade selection.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    errBox.classList.add('hidden');
+                    modalForm.reset();
+                    closeAdmissionModal();
+                    showToast(`Thank you, ${parent}! Our team will call you about ${grade} admissions.`);
+                });
+            }
+
+            // 7. Subtle shadow on navbar when scrolling
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (!navbar) return;
+                if (window.scrollY > 16) {
+                    navbar.classList.add('shadow-soft');
+                } else {
+                    navbar.classList.remove('shadow-soft');
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
